@@ -33,7 +33,7 @@ h1{font-size:clamp(36px,5.6vw,60px);max-width:22ch;margin:auto}
 .lead p{max-width:54ch;margin:18px auto 0;color:#dbe5ee;font-size:18px}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--sun);color:#1c1404}
-.btn:hover{background:#ffca70}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}.btn.alt:hover{background:#ffffff1a}
+.btn:hover{background:#ffca70}.btn[aria-disabled],.btn[aria-disabled]:hover{background:#ffffff24;color:#dbe5ee;cursor:not-allowed}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}.btn.alt:hover{background:#ffffff1a}
 .lead .fine{font-size:15px;margin-top:14px;color:#c3d2de}
 .scene{position:relative;--s:clamp(220px,30vw,340px);margin-top:calc(var(--s)*.4 + 26px)}
 .sun{position:absolute;left:50%;bottom:calc(100% - var(--s)/2);width:var(--s);transform:translateX(-50%)}
@@ -75,11 +75,30 @@ footer .in{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-
     <h1>A simple task manager for the Mac</h1>
     <p>Write a task down, decide when you’ll do it, and see what to work on now. Everything else waits in its place.</p>
     <div class="go">
-      <!-- DOWNLOAD: change href to the .dmg address when the site goes live -->
-            <a class="btn" id="download" href="https://tally.so/r/Z9ler0">Download for Mac</a>
+      <!-- DOWNLOAD: this is the Mac button. The script below changes it for phones, tablets and Windows. -->
+      <a class="btn" id="download" href="https://tally.so/r/Z9ler0">Download for Mac</a>
       <a class="btn alt" href="https://claude.ai/artifact/Kr2WeA6RWbE1LgKvpmDCmy">Try the web demo</a>
     </div>
-    <p class="fine">Alpha version, for macOS 14 or later</p>
+    <p class="fine" id="fine">Alpha version, for macOS 14 or later</p>
+    <script>
+    (function(){
+      var ua=navigator.userAgent, touch=navigator.maxTouchPoints>1;
+      var b=document.getElementById('download'), f=document.getElementById('fine');
+      // iPads call themselves Macs, and Android tablets can call themselves Linux; no Mac has a touchscreen.
+      var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(touch&&/Macintosh|X11; Linux/.test(ua));
+      if(mobile){
+        b.href='https://tally.so/r/PRlg4b';
+        b.textContent='Email me the link';
+        f.textContent='SavitrSpace runs on a Mac, so we’ll email you the download link to open there.';
+      }else if(/Windows|Linux|CrOS/.test(ua)){
+        b.removeAttribute('href');
+        b.setAttribute('role','link');
+        b.setAttribute('aria-disabled','true');
+        b.textContent='Available only for Mac';
+        f.textContent='SavitrSpace needs macOS 14 or later. You can still try the web demo here.';
+      }
+    })();
+    </script>
   </div>
   <div class="in scene">
     <svg class="sun" viewBox="0 0 440 440" aria-hidden="true">
